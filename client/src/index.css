@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { min-height: 100%; }
+body {
+  background: #090d16;
+  color: #e5e7eb;
+  font-family: Inter, system-ui, sans-serif;
+  background-image: radial-gradient(circle at 20% 0%, rgba(34, 211, 238, 0.06), transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.05), transparent 40%);
+  background-attachment: fixed;
+}
+@layer components {
+  .card { @apply rounded-xl border border-edge bg-panel/90 shadow-lg; }
+  .label { @apply mb-1 block font-mono text-[11px] uppercase tracking-wider text-slate-400; }
+  .input { @apply w-full rounded-md border border-slate-700 bg-obsidian px-3 py-2 font-mono text-sm text-slate-100 outline-none placeholder:text-slate-600 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md border border-cyan-500/50 bg-cyan-500/10 px-4 py-2 font-mono text-sm font-medium text-cyan-300 transition hover:bg-cyan-500/20 disabled:opacity-50; }
+  .btn-danger { @apply border-rose-500/50 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20; }
+  .th { @apply whitespace-nowrap border-b border-edge px-3 py-2 text-left font-mono text-[11px] uppercase tracking-wider text-slate-400; }
+  .td { @apply whitespace-nowrap border-b border-edge/60 px-3 py-2 font-mono text-xs text-slate-200; }
+}
+@keyframes pulseSlow { 0%,100% { opacity: 1 } 50% { opacity: .82 } }
+.animate-pulse-slow { animation: pulseSlow 1.8s ease-in-out infinite; }
